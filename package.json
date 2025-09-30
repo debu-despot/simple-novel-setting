@@ -1,0 +1,126 @@
+{
+  "name": "simple-novel-setting",
+  "displayName": "Simple Novel Setting",
+  "description": "",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.97.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "configuration":{
+      "title": "Simple Novel Setting",
+      "properties": {
+        "Simple Novel Setting.Default Setting":{
+          "type":"object",
+          "default":{
+            "enableInsertIndentation": true,
+            "enableConvertRuby": true,
+            "rubyFormat": "[[rb:書き > 読み]]",
+            "rubyPairList": [
+              {
+                "write": "無限の剣製",
+                "read": "Unlimited Blade Works"
+              },
+              {
+                "write": "天の杯",
+                "read": "Heaven's Feel"
+              }
+            ],
+            "enableDeleteComment": true
+          },
+          "description": "デフォルトのコンバート設定"
+        }
+      }
+    },
+    "customEditors": [
+      {
+        "viewType": "simple-novel-setting.nsetting",
+        "displayName": "Simple Novel Setting",
+        "selector": [
+          {
+            "filenamePattern": "*.nsetting"
+          }
+        ]
+      }
+    ],
+    "commands": [
+      {
+        "command": "simple-novel-setting.convertNovel",
+        "title": "Convert Novel",
+        "category": "Simple Novel Setting"
+      },
+      {
+        "command": "simple-novel-setting.openNsetting",
+        "title": "Open Simple Novel Setting",
+        "category": "Simple Novel Setting"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "when": "editorLangId == plaintext || editorLangId == markdown",
+          "command": "simple-novel-setting.convertNovel",
+          "group": "extsns-group@1"
+        },
+        {
+          "when": "editorLangId == plaintext || editorLangId == markdown",
+          "command": "simple-novel-setting.openNsetting",
+          "group": "extsns-group@2"
+        }
+      ]
+    },
+    "languages": [
+      {
+        "id": "nsetting",
+        "extensions": [
+          ".nsetting"
+        ],
+        "aliases": [
+          "nsetting"
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "webpack",
+    "watch": "webpack --watch",
+    "package": "webpack --mode production --devtool hidden-source-map",
+    "compile-tests": "tsc -p . --outDir out",
+    "watch-tests": "tsc -p . -w --outDir out",
+    "pretest": "npm run compile-tests && npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^20.17.23",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "@types/vscode": "^1.97.0",
+    "@types/vscode-webview": "^1.57.5",
+    "@typescript-eslint/eslint-plugin": "^8.22.0",
+    "@typescript-eslint/parser": "^8.22.0",
+    "@vscode/test-cli": "^0.0.10",
+    "@vscode/test-electron": "^2.4.1",
+    "css-loader": "^7.1.2",
+    "eslint": "^9.19.0",
+    "sass": "^1.85.1",
+    "sass-loader": "^16.0.5",
+    "style-loader": "^4.0.0",
+    "ts-loader": "^9.5.2",
+    "typescript": "^5.7.3",
+    "webpack": "^5.97.1",
+    "webpack-cli": "^6.0.1"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "vscode-webview": "^1.0.1-beta.1"
+  }
+}

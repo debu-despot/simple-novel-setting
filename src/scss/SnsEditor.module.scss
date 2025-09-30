@@ -1,0 +1,41 @@
+@import url("https://unpkg.com/bamboo.css/dist/dark.min.css");
+
+div{
+}
+
+div.ohoho{
+}
+
+.inputElement {
+	//border: solid white 1px;
+	label::before{
+		content: "●  ";
+	}
+}
+
+.rubyList{
+	border: solid white 1px;
+	padding: 1rem;
+	padding-bottom: 0.5rem;
+
+	.rubyPair{
+		border: solid darkblue 1px;
+		padding: 1rem;
+		padding-bottom: 0.5rem;
+		margin: 1rem;
+		p{
+			margin:0.5rem;
+			margin-left: 0px;
+		}
+	}
+	p{
+		margin-bottom: 0.5rem;
+
+	}
+}
+
+p.button{
+	margin: 1rem;
+	margin-right: 0rem;
+	text-align: right;
+}
